@@ -1,0 +1,15 @@
+{
+  "main": "electron/main.js",
+  "devDependencies": {
+    "electron": "^41.4.0",
+    "kill-port": "^2.0.1",
+    "wait-on": "^9.0.1"
+  },
+  "scripts": {
+    "prestart": "npx kill-port 3000 5000",
+    "start": "concurrently \"npm start --prefix frontend\" \"node backend/server.js\" \"npx wait-on http://localhost:3000 && electron .\""
+  },
+  "dependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
